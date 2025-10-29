@@ -499,48 +499,6 @@ export default function VocabularyGame() {
     },
   }
 
-  if (gameEnded) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-blue-50 p-4 md:p-8 flex items-center justify-center">
-        <Card className="max-w-2xl w-full p-12 text-center bg-white/80 backdrop-blur-sm border-2 border-blue-200">
-          <div className="mb-6">
-            <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Trophy className="w-12 h-12 text-white" />
-            </div>
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-4">
-              Practice Complete!
-            </h2>
-            <p className="text-gray-600 text-lg mb-2">
-              Youve completed all {getTotalWords()} words
-            </p>
-            <div className="flex items-center justify-center gap-8 my-8">
-              <div>
-                <p className="text-5xl font-bold text-blue-600">{score}</p>
-                <p className="text-sm text-gray-500">Correct</p>
-              </div>
-              <div className="text-4xl text-gray-300">/</div>
-              <div>
-                <p className="text-5xl font-bold text-gray-400">{totalAnswered}</p>
-                <p className="text-sm text-gray-500">Total</p>
-              </div>
-            </div>
-            <p className="text-2xl font-semibold text-gray-700 mb-8">
-              {totalAnswered > 0 ? Math.round((score / totalAnswered) * 100) : 0}% Accuracy
-            </p>
-          </div>
-          <Button
-            onClick={resetGame}
-            size="lg"
-            className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white px-8 py-6 text-lg"
-          >
-            <RefreshCw className="w-5 h-5 mr-2" />
-            Start New Round
-          </Button>
-        </Card>
-      </div>
-    )
-  }
-
   if (!currentQuestion) return null
 
   const centerDisplay = currentDirection === 'jp-to-en' ? currentQuestion.jp : currentQuestion.en
@@ -581,7 +539,7 @@ export default function VocabularyGame() {
         </div>
 
         {/* Keyboard Instructions */}
-        <Card className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200">
+        <Card className="hidden md:block mb-6 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200">
           <div className="flex items-start gap-3">
             <Keyboard className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
             <div className="flex-1">
@@ -651,11 +609,10 @@ export default function VocabularyGame() {
                       variant={activeSets.includes(setId) ? 'default' : 'outline'}
                       className={
                         activeSets.includes(setId)
-                          ? `${setColors[setId].active} text-white`
-                          : setColors[setId].inactive
+                          ? `${setColors[setId].active} text-white text-xs md:text-sm px-2 md:px-3`
+                          : `${setColors[setId].inactive} text-xs md:text-sm px-2 md:px-3`
                       }
                     >
-                      <BookOpen className="w-4 h-4 mr-2" />
                       {setData.name}
                       <Badge
                         variant="secondary"
@@ -688,6 +645,25 @@ export default function VocabularyGame() {
           </div>
         </TooltipProvider>
 
+        {gameEnded ? (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${currentQuestion.char}-${currentDirection}`}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.1 }}
+              className="relative w-full max-w-2xl mx-auto mb-12"
+            >
+              <h1 className="text-4xl text-center rounded-3xl flex flex-col items-center justify-center shadow-lg p-6">
+                Game ended check your mistake or reset game
+              </h1>
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          ''
+        )}
+
         <AnimatePresence mode="wait">
           <motion.div
             key={`${currentQuestion.jp}-${currentDirection}`}
@@ -695,21 +671,21 @@ export default function VocabularyGame() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.1 }}
-            className="relative w-full max-w-2xl mx-auto mb-12"
+            className="relative w-full max-w-2xl mx-auto mb-8 md:mb-12"
           >
-            <div className="grid grid-cols-3 grid-rows-3 gap-2 aspect-square">
+            <div className="grid grid-cols-3 grid-rows-3 gap-1 md:gap-2 aspect-square">
               <div className="col-start-2 flex items-end justify-center">
                 <button
                   onClick={() => handleAnswer('top')}
                   disabled={isTransitioning || feedback}
                   className={`${getButtonClass(
                     'top'
-                  )} w-28 h-28 rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
+                  )} w-24 h-24 md:w-28 md:h-28 rounded-2xl md:rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
                 >
-                  <ArrowUp className="w-5 h-5 mb-1 opacity-50" />
+                  <ArrowUp className="w-4 h-4 md:w-5 md:h-5 mb-1 opacity-50" />
                   {currentDirection === 'en-to-jp' ? (
                     <div className="flex flex-col items-center">
-                      <span className="text-sm font-semibold text-center leading-tight">
+                      <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                         {options.top}
                       </span>
                       <span className="text-xs opacity-70 text-center leading-tight">
@@ -717,7 +693,7 @@ export default function VocabularyGame() {
                       </span>
                     </div>
                   ) : (
-                    <span className="text-sm font-semibold text-center leading-tight">
+                    <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                       {options.top}
                     </span>
                   )}
@@ -730,12 +706,12 @@ export default function VocabularyGame() {
                   disabled={isTransitioning || feedback}
                   className={`${getButtonClass(
                     'left'
-                  )} w-28 h-28 rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
+                  )} w-24 h-24 md:w-28 md:h-28 rounded-2xl md:rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
                 >
                   <ArrowLeft className="w-5 h-5 mb-1 opacity-50" />
                   {currentDirection === 'en-to-jp' ? (
                     <div className="flex flex-col items-center">
-                      <span className="text-sm font-semibold text-center leading-tight">
+                      <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                         {options.left}
                       </span>
                       <span className="text-xs opacity-70 text-center leading-tight">
@@ -743,7 +719,7 @@ export default function VocabularyGame() {
                       </span>
                     </div>
                   ) : (
-                    <span className="text-sm font-semibold text-center leading-tight">
+                    <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                       {options.left}
                     </span>
                   )}
@@ -754,7 +730,7 @@ export default function VocabularyGame() {
                 <motion.div
                   animate={feedback === 'correct' ? { scale: [1, 1.15, 1] } : {}}
                   transition={{ duration: 0.25 }}
-                  className={`w-32 h-32 rounded-3xl flex flex-col items-center justify-center shadow-2xl p-4 ${
+                  className={`w-24 h-24 md:w-32 md:h-32 rounded-2xl md:rounded-3xl flex flex-col items-center justify-center shadow-2xl p-3 md:p-4 ${
                     feedback === 'correct'
                       ? 'bg-gradient-to-br from-green-400 to-green-500'
                       : feedback === 'wrong'
@@ -772,7 +748,7 @@ export default function VocabularyGame() {
                       </span>
                     </div>
                   ) : (
-                    <span className="text-lg font-bold text-white text-center leading-tight">
+                    <span className="text-sm md:text-lg font-bold text-white text-center leading-tight">
                       {centerDisplay}
                     </span>
                   )}
@@ -785,12 +761,12 @@ export default function VocabularyGame() {
                   disabled={isTransitioning || feedback}
                   className={`${getButtonClass(
                     'right'
-                  )} w-28 h-28 rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
+                  )} w-24 h-24 md:w-28 md:h-28 rounded-2xl md:rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
                 >
-                  <ArrowRight className="w-5 h-5 mb-1 opacity-50" />
+                  <ArrowRight className="w-4 h-4 md:w-5 md:h-5 mb-1 opacity-50" />
                   {currentDirection === 'en-to-jp' ? (
                     <div className="flex flex-col items-center">
-                      <span className="text-sm font-semibold text-center leading-tight">
+                      <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                         {options.right}
                       </span>
                       <span className="text-xs opacity-70 text-center leading-tight">
@@ -798,7 +774,7 @@ export default function VocabularyGame() {
                       </span>
                     </div>
                   ) : (
-                    <span className="text-sm font-semibold text-center leading-tight">
+                    <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                       {options.right}
                     </span>
                   )}
@@ -811,12 +787,12 @@ export default function VocabularyGame() {
                   disabled={isTransitioning || feedback}
                   className={`${getButtonClass(
                     'bottom'
-                  )} w-28 h-28 rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
+                  )} w-24 h-24 md:w-28 md:h-28 rounded-2xl md:rounded-3xl flex flex-col items-center justify-center shadow-lg p-2`}
                 >
-                  <ArrowDown className="w-5 h-5 mb-1 opacity-50" />
+                  <ArrowDown className="w-4 h-4 md:w-5 md:h-5 mb-1 opacity-50" />
                   {currentDirection === 'en-to-jp' ? (
                     <div className="flex flex-col items-center">
-                      <span className="text-sm font-semibold text-center leading-tight">
+                      <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                         {options.bottom}
                       </span>
                       <span className="text-xs opacity-70 text-center leading-tight">
@@ -824,7 +800,7 @@ export default function VocabularyGame() {
                       </span>
                     </div>
                   ) : (
-                    <span className="text-sm font-semibold text-center leading-tight">
+                    <span className="text-xs md:text-sm font-semibold text-center leading-tight">
                       {options.bottom}
                     </span>
                   )}

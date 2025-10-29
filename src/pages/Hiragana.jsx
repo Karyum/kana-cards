@@ -506,48 +506,6 @@ export default function Letters() {
     return `${baseClass} bg-white hover:bg-gradient-to-br hover:from-indigo-50 hover:to-purple-50 border-2 border-gray-200 hover:border-indigo-300`
   }
 
-  // if (gameEnded) {
-  //   return (
-  //     <div className="min-h-screen bg-gradient-to-br from-rose-50 via-white to-indigo-50 p-4 md:p-8 flex items-center justify-center">
-  //       <Card className="max-w-2xl w-full p-12 text-center bg-white/80 backdrop-blur-sm border-2 border-indigo-200">
-  //         <div className="mb-6">
-  //           <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
-  //             <Trophy className="w-12 h-12 text-white" />
-  //           </div>
-  //           <h2 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4">
-  //             Practice Complete!
-  //           </h2>
-  //           <p className="text-gray-600 text-lg mb-2">
-  //             You have completed all {getTotalCharacters()} characters
-  //           </p>
-  //           <div className="flex items-center justify-center gap-8 my-8">
-  //             <div>
-  //               <p className="text-5xl font-bold text-indigo-600">{score}</p>
-  //               <p className="text-sm text-gray-500">Correct</p>
-  //             </div>
-  //             <div className="text-4xl text-gray-300">/</div>
-  //             <div>
-  //               <p className="text-5xl font-bold text-gray-400">{totalAnswered}</p>
-  //               <p className="text-sm text-gray-500">Total</p>
-  //             </div>
-  //           </div>
-  //           <p className="text-2xl font-semibold text-gray-700 mb-8">
-  //             {totalAnswered > 0 ? Math.round((score / totalAnswered) * 100) : 0}% Accuracy
-  //           </p>
-  //         </div>
-  //         <Button
-  //           onClick={resetGame}
-  //           size="lg"
-  //           className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-6 text-lg"
-  //         >
-  //           <RefreshCw className="w-5 h-5 mr-2" />
-  //           Start New Round
-  //         </Button>
-  //       </Card>
-  //     </div>
-  //   )
-  // }
-
   if (!currentQuestion) return null
 
   const centerDisplay =
